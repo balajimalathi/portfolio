@@ -1,0 +1,32 @@
+---
+import { getEntry } from "astro:content"
+import PageLayout from "@layouts/PageLayout.astro"
+import TopLayout from "@layouts/TopLayout.astro"
+import BottomLayout from "@layouts/BottomLayout.astro"
+import { formatDate } from "@lib/utils"
+
+const doc = await getEntry("legal", "kuber-privacy")
+if (!doc) {
+  throw new Error("Legal entry 'kuber-privacy' not found")
+}
+const { title, date } = doc.data
+const { Content } = await doc.render()
+---
+
+<PageLayout title={`Kuber ${title}`} description="Kuber Privacy Policy — a local-first expense manager by Skndan. Backup and family sharing only when you enable them.">
+  <TopLayout>
+    <div class="animate">
+      <div class="page-heading">
+        Kuber {title}
+      </div>
+      <p class="font-normal opacity-75">
+        Last updated: {formatDate(date)}
+      </p>
+    </div>
+  </TopLayout>
+  <BottomLayout>
+    <article class="animate">
+      <Content/>
+    </article>
+  </BottomLayout>
+</PageLayout>
