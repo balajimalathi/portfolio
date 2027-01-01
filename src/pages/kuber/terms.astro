@@ -1,0 +1,32 @@
+---
+import { getEntry } from "astro:content"
+import PageLayout from "@layouts/PageLayout.astro"
+import TopLayout from "@layouts/TopLayout.astro"
+import BottomLayout from "@layouts/BottomLayout.astro"
+import { formatDate } from "@lib/utils"
+
+const doc = await getEntry("legal", "kuber-terms")
+if (!doc) {
+  throw new Error("Legal entry 'kuber-terms' not found")
+}
+const { title, date } = doc.data
+const { Content } = await doc.render()
+---
+
+<PageLayout title={`Kuber ${title}`} description="Kuber Terms and Conditions — a local-first expense manager by Skndan. Your data stays on your device unless you enable Backup or Family Sharing.">
+  <TopLayout>
+    <div class="animate">
+      <div class="page-heading">
+        Kuber {title}
+      </div>
+      <p class="font-normal opacity-75">
+        Last updated: {formatDate(date)}
+      </p>
+    </div>
+  </TopLayout>
+  <BottomLayout>
+    <article class="animate">
+      <Content/>
+    </article>
+  </BottomLayout>
+</PageLayout>
